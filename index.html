@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenne egy kérdésem... ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+            max-width: 340px;
+            width: 85%;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* GIF alaphelyzetben rejtve */
+        .gif-container {
+            display: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .gif-container img {
+            width: 180px;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            touch-action: manipulation; /* Mobil optimalizáció */
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            z-index: 20;
+        }
+
+        .message {
+            display: none;
+            color: #d63384;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 1rem;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 4s linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container" id="gifBox">
+            <img src="./elso.gif" alt="Cuki GIF">
+        </div>
+        
+        <h1 id="title">Lennél az én Valentinom? ❤️</h1>
+        <p id="subtext">Megígérem, hogy én leszek a legboldogabb, ha igent mondasz!</p>
+        
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn" onclick="celebrate()">IGEN!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Nem...</button>
+        </div>
+        
+        <div id="successMsg" class="message">Juhúúú! Alig várom! 😍🌹</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // Úgy kalkuláljuk a helyet, hogy ne lógjon ki a képernyőből
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20) + 10;
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20) + 10;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            // Szövegek módosítása
+            document.getElementById('title').innerText = "Imádlak! 🥰";
+            document.getElementById('subtext').style.display = "none";
+            
+            // GIF és üzenet megjelenítése
+            document.getElementById('gifBox').style.display = "block";
+            document.getElementById('successMsg').style.display = 'block';
+            
+            // Gombok elrejtése
+            document.getElementById('btnGroup').style.display = 'none';
+            
+            // Konténer kicsit megnő a GIF miatt
+            document.getElementById('mainContainer').style.maxWidth = "380px";
+
+            // Szívecske eső indítása
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            // Véletlenszerűen választunk pár cuki emojit
+            const icons = ['❤️', '💖', '💝', '✨', '🌸'];
+            heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
